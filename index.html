@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111018">
+  <meta name="description" content="A little digital surprise, made just for you.">
+  <title>A Little Surprise</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111018;
+      --panel: #191722;
+      --panel-2: #211d2c;
+      --ink: #f4efff;
+      --muted: #aaa2b8;
+      --accent: #d6b8ee;
+      --accent-2: #f0cfaa;
+      --line: rgba(231, 216, 250, .15);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(147, 111, 175, .18), transparent 42rem),
+        radial-gradient(ellipse at 100% 80%, rgba(194, 148, 111, .08), transparent 30rem), var(--bg);
+      display: flex; justify-content: center; padding: 28px 16px 42px;
+    }
+    main { width: min(100%, 900px); margin: auto; }
+    .eyebrow { color: var(--accent-2); letter-spacing: .22em; text-transform: uppercase; font-size: .69rem; font-weight: 700; }
+    .hero { text-align: center; padding: clamp(32px, 8vw, 76px) 14px 34px; }
+    .spark { color: var(--accent); font-size: 1.1rem; letter-spacing: .6em; margin: 0 0 18px .6em; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(2.3rem, 8vw, 4.6rem); line-height: 1.04; letter-spacing: -.045em; margin: 14px 0; }
+    .subtitle { max-width: 490px; margin: 0 auto; color: var(--muted); line-height: 1.7; font-size: .98rem; }
+    .panel { background: linear-gradient(145deg, rgba(35,31,46,.96), rgba(23,21,31,.96)); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 24px 80px rgba(0,0,0,.25); overflow: hidden; }
+    .stage { padding: clamp(18px, 4vw, 34px); }
+    .stage-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; }
+    .stage-label { color: var(--muted); font-size: .75rem; letter-spacing: .13em; text-transform:uppercase; }
+    .status { color: var(--accent-2); font-size:.75rem; }
+    .art-wrap { min-height: 210px; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius: 14px; border:1px solid rgba(255,255,255,.07); background:#09090d; padding: 12px 5px; }
+    #ascii { width:100%; margin:0; color:#e9def4; text-align:center; white-space:pre; overflow:hidden; font-family: "Courier New", Courier, monospace; font-size:clamp(3.1px, .82vw, 7px); line-height:1.05; letter-spacing:0; font-weight:700; text-shadow:0 0 8px rgba(214,184,238,.18); min-height: 1em; }
+    .placeholder { text-align:center; color:#81798d; font-size:.86rem; padding:32px 14px; line-height:1.7; }
+    .controls { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding: 0 18px 24px; }
+    button { appearance:none; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.04); color:var(--ink); padding:12px 19px; min-height:44px; font:inherit; font-size:.88rem; cursor:pointer; transition:transform .18s ease, background .18s ease, border-color .18s ease; }
+    button:hover { transform:translateY(-1px); border-color:rgba(214,184,238,.5); }
+    button:focus-visible { outline:2px solid var(--accent-2); outline-offset:3px; }
+    .primary { color:#211828; background:linear-gradient(115deg, var(--accent), #f0d5c2); border:0; font-weight:750; padding-inline:24px; }
+    .note { max-width:650px; margin:28px auto 0; text-align:center; padding:0 16px; }
+    #message { font-family:Georgia, "Times New Roman", serif; font-size:clamp(1.18rem, 3.8vw, 1.65rem); line-height:1.65; color:#e8ddeb; min-height:2.4em; }
+    .signature { color:var(--accent-2); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; margin-top:16px; }
+    .footer { text-align:center; color:#777080; font-size:.72rem; margin:34px 0 0; }
+    [hidden] { display:none !important; }
+    @media (max-width:480px) {
+      body { padding:12px 10px 28px; }
+      .hero { padding-top:42px; }
+      .stage-head { align-items:flex-start; }
+      .art-wrap { min-height:170px; padding-inline:2px; }
+      #ascii { font-size:clamp(2.8px, 1.08vw, 4px); }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <p class="spark" aria-hidden="true">✦ · ✧ · ✦</p>
+      <div class="eyebrow">A small surprise</div>
+      <h1 id="headline">A little piece of art,<br>made just for you.</h1>
+      <p class="subtitle" id="intro">Some things are better revealed one little detail at a time.</p>
+    </header>
+
+    <section class="panel" aria-label="Animated ASCII portrait">
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-label">01 / A portrait in characters</span>
+          <span class="status" id="status" aria-live="polite">Waiting for the reveal</span>
+        </div>
+        <div class="art-wrap">
+          <pre id="ascii" aria-label="Portrait made from text characters"><span class="placeholder">Your surprise is waiting here.<br>Tap the button below when you're ready.</span></pre>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="primary" id="revealBtn" type="button">Reveal the portrait&nbsp; ↗</button>
+        <button id="replayBtn" type="button" hidden>Replay</button>
+        <button id="saveBtn" type="button" hidden>Save ASCII text</button>
+      </div>
+    </section>
+
+    <section class="note" id="note" hidden>
+      <div id="message">A little reminder: you make the world brighter just by being in it.</div>
+      <div class="signature" id="signature">— made with care</div>
+    </section>
+    <p class="footer">A one-of-a-kind little corner of the internet · made with care</p>
+  </main>
+
+  <img id="sourcePhoto" src="assets/portrait.webp" alt="" hidden>
+  <script>
+    // PERSONALIZE THESE THREE LINES before publishing the page.
+    const CONFIG = {
+      title: "A little piece of art,\nmade just for you.",
+      message: "A little reminder: you make the world brighter just by being in it.",
+      signature: "— made with care"
+    };
+
+    const image = document.getElementById('sourcePhoto');
+    const art = document.getElementById('ascii');
+    const statusText = document.getElementById('status');
+    const revealBtn = document.getElementById('revealBtn');
+    const replayBtn = document.getElementById('replayBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const note = document.getElementById('note');
+    const headline = document.getElementById('headline');
+    const message = document.getElementById('message');
+    const signature = document.getElementById('signature');
+
+    headline.innerHTML = CONFIG.title.split('\n').map(escapeHtml).join('<br>');
+    message.textContent = CONFIG.message;
+    signature.textContent = CONFIG.signature;
+
+    const ramp = "@%#*+=-:. "; // dense characters for dark pixels; spaces for highlights
+    let lines = [];
+    let timer = null;
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+
+    function makeAscii() {
+      const width = Math.min(112, Math.max(76, Math.floor((window.innerWidth - 40) / 4.1)));
+      const aspect = image.naturalHeight / image.naturalWidth;
+      const height = Math.max(24, Math.round(width * aspect * 0.53));
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(image, 0, 0, width, height);
+      const pixels = ctx.getImageData(0, 0, width, height).data;
+      const result = [];
+      for (let y = 0; y < height; y++) {
+        let line = '';
+        for (let x = 0; x < width; x++) {
+          const i = (y * width + x) * 4;
+          const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+          let lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+          // Slight contrast lift helps facial features read clearly in text.
+          lum = Math.max(0, Math.min(1, (lum - 0.42) * 1.36 + 0.5));
+          const index = Math.min(ramp.length - 1, Math.floor((1 - lum) * (ramp.length - 1)));
+          line += ramp[index];
+        }
+        result.push(line);
+      }
+      return result;
+    }
+
+    function clearTimer() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    function reveal() {
+      if (!image.complete || !image.naturalWidth) {
+        statusText.textContent = 'The portrait could not be loaded';
+        return;
+      }
+      clearTimer();
+      lines = makeAscii();
+      art.textContent = '';
+      note.hidden = true;
+      replayBtn.hidden = true;
+      saveBtn.hidden = true;
+      revealBtn.disabled = true;
+      revealBtn.textContent = 'Creating the portrait…';
+      statusText.textContent = 'Bringing it to life…';
+      let row = 0;
+      timer = setInterval(() => {
+        art.textContent += (row === 0 ? '' : '\n') + lines[row];
+        row++;
+        if (row >= lines.length) {
+          clearTimer();
+          statusText.textContent = 'The reveal is complete';
+          revealBtn.disabled = false;
+          revealBtn.textContent = 'Reveal again';
+          replayBtn.hidden = false;
+          saveBtn.hidden = false;
+          note.hidden = false;
+          note.animate?.([{opacity:0, transform:'translateY(10px)'},{opacity:1, transform:'translateY(0)'}], {duration:650, easing:'ease-out'});
+        }
+      }, 32);
+    }
+
+    revealBtn.addEventListener('click', reveal);
+    replayBtn.addEventListener('click', reveal);
+    saveBtn.addEventListener('click', () => {
+      const blob = new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'your-ascii-portrait.txt'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    image.addEventListener('error', () => { statusText.textContent = 'Portrait image missing'; });
+  </script>
+</body>
+</html>
